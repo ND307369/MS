@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Money Start Test — Découvre ton profil financier</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ms-bleu: #1B435D;
+    --ms-emeraude: #2A9D8F;
+    --ms-horizon: #348AA7;
+    --ms-or: #D4A373;
+    --ms-light: #e8f5f3;
+    --bg: #f7faf9;
+    --card: #ffffff;
+    --border: #d0e8e4;
+    --text: #1a2e38;
+    --muted: #6b8a96;
+  }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 3rem 0;
+  }
+  .header {
+    background: var(--ms-bleu);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .header-logo {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--ms-emeraude);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 13px; flex-shrink: 0;
+  }
+  .header-title { color: #fff; font-size: 17px; font-weight: 600; }
+  .header-sub { color: #a8d4cc; font-size: 12px; margin-top: 1px; }
+
+  .progress-wrap { background: #c8e0dc; height: 5px; }
+  .progress-bar { height: 5px; background: var(--ms-emeraude); transition: width 0.4s ease; width: 0%; }
+  .progress-label { text-align: center; font-size: 12px; color: var(--muted); padding: 6px 0 0; }
+
+  .wrap { max-width: 660px; margin: 0 auto; padding: 2rem 1rem 0; }
+
+  /* INTRO */
+  .intro { text-align: center; padding: 2.5rem 1rem; }
+  .badge {
+    display: inline-block;
+    background: var(--ms-light);
+    color: var(--ms-emeraude);
+    font-size: 12px; font-weight: 600;
+    padding: 5px 16px; border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+  .intro h1 { font-size: 26px; color: var(--ms-bleu); margin-bottom: 0.75rem; font-weight: 700; }
+  .intro p { font-size: 15px; color: var(--muted); line-height: 1.75; margin-bottom: 0.5rem; }
+  .intro .info { font-size: 13px; color: var(--muted); margin-top: 0.75rem; background: var(--ms-light); border-radius: 8px; padding: 10px 16px; display: inline-block; }
+
+  /* IDENTITY */
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .card label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
+  .card input {
+    width: 100%; border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 14px; font-size: 14px; margin-bottom: 16px;
+    background: #fff; color: var(--text);
+    transition: border-color 0.15s;
+  }
+  .card input:focus { outline: none; border-color: var(--ms-emeraude); }
+  .card input:last-child { margin-bottom: 0; }
+
+  /* QUIZ */
+  .group-label {
+    font-size: 12px; font-weight: 600; color: var(--ms-horizon);
+    text-transform: uppercase; letter-spacing: 0.07em;
+    margin-bottom: 1rem; padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .aff-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 0.75rem;
+  }
+  .aff-text { font-size: 14px; line-height: 1.65; margin-bottom: 0.85rem; color: var(--text); }
+  .scale-row { display: flex; align-items: center; gap: 8px; }
+  .scale-lbl { font-size: 11px; color: var(--muted); flex-shrink: 0; }
+  .scale-btns { display: flex; gap: 6px; flex: 1; }
+  .scale-btn {
+    flex: 1; height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    cursor: pointer; font-size: 13px; font-weight: 600;
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+  .scale-btn:hover { border-color: var(--ms-emeraude); color: var(--ms-emeraude); background: var(--ms-light); }
+  .scale-btn.on { background: var(--ms-emeraude); border-color: var(--ms-emeraude); color: #fff; }
+
+  /* NAV */
+  .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1.75rem; gap: 12px; }
+  .btn-p {
+    background: var(--ms-emeraude); color: #fff; border: none;
+    border-radius: 8px; padding: 11px 28px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .btn-p:hover { opacity: 0.88; }
+  .btn-s {
+    background: transparent; color: var(--ms-bleu);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 11px 22px;
+    font-size: 14px; cursor: pointer;
+  }
+  .btn-s:hover { background: var(--ms-light); }
+
+  /* RÉSULTAT */
+  .res-majeur {
+    background: var(--ms-light);
+    border: 2px solid var(--ms-emeraude);
+    border-radius: 14px; padding: 2rem 1.5rem;
+    text-align: center; margin-bottom: 1.25rem;
+  }
+  .res-maj-lbl {
+    font-size: 11px; font-weight: 700; color: var(--ms-emeraude);
+    text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 0.6rem;
+  }
+  .res-emoji { font-size: 44px; margin-bottom: 0.6rem; }
+  .res-nom { font-size: 28px; font-weight: 700; color: var(--ms-bleu); margin-bottom: 0.3rem; }
+  .res-tag {
+    display: inline-block; background: var(--ms-emeraude); color: #fff;
+    font-size: 11px; font-weight: 600; padding: 4px 14px;
+    border-radius: 20px; margin-bottom: 1rem;
+  }
+  .res-desc { font-size: 14px; color: var(--ms-bleu); line-height: 1.75; }
+
+  .sec-title {
+    font-size: 12px; font-weight: 700; color: var(--ms-horizon);
+    text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.75rem;
+  }
+  .sec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.25rem; }
+  .sec-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1rem; text-align: center;
+  }
+  .sec-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px; }
+  .sec-emoji { font-size: 24px; margin-bottom: 4px; }
+  .sec-nom { font-size: 15px; font-weight: 600; color: var(--ms-horizon); }
+
+  .res-msg {
+    font-size: 14px; color: var(--muted); line-height: 1.8;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem;
+  }
+  .res-msg strong { color: var(--ms-bleu); }
+  .confirm-badge {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--ms-light); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 16px;
+    font-size: 13px; color: var(--muted);
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ms-emeraude); flex-shrink: 0; }
+
+  @media (max-width: 480px) {
+    .scale-lbl { display: none; }
+    .sec-grid { grid-template-columns: 1fr 1fr; }
+    .intro h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">MS</div>
+  <div>
+    <div class="header-title">Money Start</div>
+    <div class="header-sub">éducation financière par le jeu</div>
+  </div>
+</div>
+
+<div class="progress-wrap"><div class="progress-bar" id="pbar"></div></div>
+<div class="progress-label" id="plabel">&nbsp;</div>
+
+<div class="wrap">
+
+  <!-- INTRO -->
+  <div id="s-intro">
+    <div class="intro">
+      <div class="badge">Money Start Test</div>
+      <h1>Quel est ton profil financier ?</h1>
+      <p>Ce test te permet de mieux comprendre ton rapport à l'argent :<br>tes valeurs, tes comportements, tes points forts.</p>
+      <p style="margin-top:0.5rem">Il n'y a pas de bonne ou mauvaise réponse.<br>Réponds instinctivement, sans trop réfléchir.</p>
+      <div class="info">⏱ Durée estimée : 10 à 15 minutes &nbsp;·&nbsp; 128 affirmations</div>
+      <div style="margin-top:2rem">
+        <button class="btn-p" onclick="go('identity')">Commencer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IDENTITÉ -->
+  <div id="s-identity" style="display:none">
+    <p style="font-size:16px;font-weight:600;color:var(--ms-bleu);margin-bottom:1rem">Quelques infos pour commencer</p>
+    <div class="card">
+      <label>Ton prénom</label>
+      <input type="text" id="f-prenom" placeholder="Prénom" />
+      <label>Ton email</label>
+      <input type="email" id="f-email" placeholder="ton@email.com" />
+      <label>Ton école / ta formation</label>
+      <input type="text" id="f-ecole" placeholder="Ex : IUT de Nîmes — BUT GEA" />
+    </div>
+    <div class="nav">
+      <button class="btn-s" onclick="go('intro')">Retour</button>
+      <button class="btn-p" onclick="startQuiz()">Démarrer le test</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="s-quiz" style="display:none">
+    <div class="group-label" id="g-label"></div>
+    <div id="aff-wrap"></div>
+    <div class="nav">
+      <button class="btn-s" id="btn-prev" onclick="prevG()">Précédent</button>
+      <button class="btn-p" id="btn-next" onclick="nextG()">Suivant</button>
+    </div>
+  </div>
+
+  <!-- RÉSULTAT -->
+  <div id="s-result" style="display:none">
+    <div class="res-majeur">
+      <div class="res-maj-lbl">Archétype majeur</div>
+      <div class="res-emoji" id="r-e1"></div>
+      <div class="res-nom" id="r-n1"></div>
+      <div class="res-tag">Profil principal</div>
+      <div class="res-desc" id="r-d1"></div>
+    </div>
+    <div class="sec-title">Archétypes secondaires</div>
+    <div class="sec-grid">
+      <div class="sec-card">
+        <div class="sec-lbl">Secondaire 1</div>
+        <div class="sec-emoji" id="r-e2"></div>
+        <div class="sec-nom" id="r-n2"></div>
+      </div>
+      <div class="sec-card">
+        <div class="sec-lbl">Secondaire 2</div>
+        <div class="sec-emoji" id="r-e3"></div>
+        <div class="sec-nom" id="r-n3"></div>
+      </div>
+    </div>
+    <div class="res-msg">
+      Tu as un <strong>archétype majeur</strong> et deux <strong>archétypes secondaires</strong>.<br><br>
+      Leur signification complète et leur rôle dans tes comportements et décisions financières te seront dévoilés pendant l'atelier.<br><br>
+      À très bientôt !
+    </div>
+    <div class="confirm-badge">
+      <div class="dot"></div>
+      <span>Tes réponses ont bien été enregistrées. L'intervenant les recevra avant l'atelier.</span>
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+<script>
+const ARC = [
+  { court:'Généreux·se',  emoji:'🤝', desc:"Tu accordes une grande importance aux autres dans ta relation à l'argent. Générosité, soutien et lien humain font partie de ta manière naturelle de fonctionner." },
+  { court:'Audacieux·se', emoji:'⚡', desc:"Tu abordes l'argent avec audace et créativité. Tu aimes sortir des sentiers battus et prendre des risques calculés." },
+  { court:'Visionnaire',  emoji:'✨', desc:"Tu as un rapport intuitif à l'argent. Tu cherches du sens et des voies originales pour le faire circuler dans ta vie." },
+  { court:'Flamboyant·e', emoji:'🌟', desc:"L'image et la visibilité comptent beaucoup dans ton rapport à l'argent. Tu assumes tes choix et tu aimes ce qui se remarque." },
+  { court:'Tisseur·se',   emoji:'🔗', desc:"Tu utilises l'argent comme un outil de connexion et de réseau. Les relations humaines sont au cœur de ta gestion financière." },
+  { court:'Bâtisseur·se', emoji:'💰', desc:"Tu es à l'aise avec l'idée d'accumuler et de sécuriser. Épargner et construire sur le long terme fait partie de ta nature." },
+  { court:'Épicurien·ne', emoji:'🌸', desc:"Tu as un rapport émotionnel fort à l'argent. L'expérience, le plaisir et la beauté guident naturellement tes choix financiers." },
+  { court:'Stratège',     emoji:'👑', desc:"Tu aimes avoir le contrôle de ta situation financière. Décider, piloter et optimiser font partie de ton fonctionnement naturel." }
+];
+
+const AFF = [
+  ["Je suis une personne généreuse, qui donne ou prête souvent de l'argent à mes proches","J'aime calculer les avantages et les risques avant de prendre une décision financière","Je me retrouve souvent à aider les autres, financièrement ou autrement","Je suis prêt·e à risquer de l'argent pour un gain potentiellement important","Malgré mes efforts, quelque chose complique souvent ma vie financière","Je me sens plus à l'aise avec l'argent que la plupart des gens autour de moi","Il m'arrive d'attendre d'être payé·e à cause des besoins ou des délais des autres","J'aime avoir un avantage grâce à l'argent"],
+  ["J'aime attirer l'argent par des voies originales ou non conventionnelles","Je dépense volontiers pour soigner mon image ou ma visibilité","Gagner de l'argent est moins important pour moi que d'avoir un impact réel","Être bien placé·e, avoir accès aux meilleures options est important pour moi","J'ai une relation ambivalente avec l'argent — j'aime et j'évite en même temps","Je projette parfois une image de réussite qui ne correspond pas à ma réalité financière","Je pense qu'il peut être cupide ou peu éthique de trop penser à l'argent","Je préfère dépenser pour des plaisirs immédiats plutôt qu'économiser"],
+  ["L'argent ne prend pas beaucoup de place dans mes pensées quotidiennes","Je me sens souvent soutenu·e ou aidé·e financièrement par d'autres","J'évite de dépenser de l'argent, même quand j'en ai besoin","Je préfère reporter les problèmes financiers en espérant qu'ils se règlent seuls","Je cherche systématiquement à vivre en dessous de mes moyens","Je préfère que quelqu'un d'autre gère les détails financiers pour moi","J'ai du mal à faire confiance pour investir mon argent","Il m'est difficile de dépenser, même pour des choses dont j'ai vraiment besoin"],
+  ["J'aime me récompenser avec de l'argent parce que je l'ai mérité","J'ai parfois l'impression de ne jamais avoir assez, même quand ça va","Je préfère des placements simples et fiables plutôt que des investissements complexes","L'argent ne me semble pas si sérieux — c'est un outil parmi d'autres","Je fais des sacrifices maintenant pour investir dans mon avenir","J'aime les expériences luxueuses ou avoir accès à l'abondance matérielle","Je suis très ambitieux·se et je mesure parfois ma réussite à mon argent","J'économise régulièrement, c'est une habitude naturelle pour moi"],
+  ["Rendre service est souvent plus motivant que gagner plus","Je peux ressentir de la rancœur de ne pas être assez payé·e pour ce que je fais","Je suis à l'aise avec les transactions ou investissements complexes","Je donne souvent de mon temps même sans être payé·e","Gagner de l'argent est un jeu que j'aime jouer pour gagner","Dans les cas extrêmes, je donne au point de me créer des difficultés financières","Les autres peuvent trouver mes décisions financières risquées","Je ne suis pas à l'aise avec la notion de faire de l'argent avec de l'argent"],
+  ["Je pense que les gens aisés ont des avantages injustes dans la société","Je peux dépenser sans compter pour attirer l'attention ou la reconnaissance","Je gère bien mon argent au quotidien, même si épargner reste un défi","Mes investissements doivent correspondre à mes valeurs personnelles","J'aime me démarquer et mes achats reflètent souvent qui je suis","Je peux me sentir dépendant·e financièrement mais en ressentir du ressentiment","Je contribue à des causes caritatives ou sociales et j'y tiens","Mes prises de risques financières peuvent parfois me mettre en difficulté"],
+  ["J'aimerais ne pas avoir à penser à l'argent","J'ai confiance que les choses s'arrangeront toujours financièrement","J'aime trouver les meilleures affaires — soldes, occasions, bons plans","Je me sens peu concerné·e par l'argent en général","Épargner beaucoup me donne un sentiment fort de sécurité","Dans les cas extrêmes, je me sens impuissant·e face à l'argent","J'ai un lien émotionnel fort avec l'argent","Je préfère garder le contrôle total de mes finances"],
+  ["Je crois qu'il faut profiter de la vie, quel qu'en soit le coût","Je ne suis jamais vraiment satisfait·e de mon niveau financier — je veux toujours plus","Je prends les décisions financières dans ma vie ou mon foyer","Mes achats m'aident parfois à me sentir mieux","Je pense que je serai plus heureux·se quand j'aurai plus d'argent","Je peux dépenser de manière impulsive sans vraiment m'en rendre compte","J'ai peur de perdre le contrôle ou le pouvoir sur mon argent","Dans les cas extrêmes, j'évite toute dépense ou tout investissement par peur"]
+];
+
+let answers = {}, cg = 0;
+
+// ─── Configuration ───────────────────────────────────────────────────────────
+// Le token Notion EST SUPPRIMÉ du HTML.
+// Il est stocké en variable d'environnement dans Cloudflare (NOTION_TOKEN).
+// Seul le DATABASE_ID reste ici — il n'est pas secret (c'est juste un identifiant).
+const DATABASE_ID  = '3226090c351680208e71f356e6ea9c9b';
+const WORKER_URL   = 'https://moneystart-notion.yellow-firefly-383c.workers.dev/';
+// ─────────────────────────────────────────────────────────────────────────────
+
+function go(s) {
+  ['intro','identity','quiz','result'].forEach(x => {
+    document.getElementById('s-'+x).style.display = x===s ? 'block' : 'none';
+  });
+}
+
+function setProgress(pct, label) {
+  document.getElementById('pbar').style.width = pct+'%';
+  document.getElementById('plabel').textContent = label;
+}
+
+function startQuiz() {
+  const p = document.getElementById('f-prenom').value.trim();
+  const e = document.getElementById('f-email').value.trim();
+  if(!p || !e) { alert('Merci de renseigner ton prénom et ton email.'); return; }
+  cg = 0; answers = {};
+  go('quiz'); renderG();
+}
+
+function renderG() {
+  const ai = Math.floor(cg/2), si = cg%2;
+  const half = 4;
+  const slice = si===0 ? AFF[ai].slice(0,half) : AFF[ai].slice(half);
+
+  document.getElementById('g-label').textContent = 'Groupe '+(cg+1)+' sur 16';
+  setProgress(Math.round((cg/16)*100), (cg+1)+' / 16 groupes');
+  document.getElementById('btn-prev').style.visibility = cg===0 ? 'hidden' : 'visible';
+  document.getElementById('btn-next').textContent = cg===15 ? 'Voir mes résultats' : 'Suivant';
+
+  const w = document.getElementById('aff-wrap');
+  w.innerHTML = '';
+  slice.forEach((txt,i) => {
+    const k = cg+'_'+i, v = answers[k]||0;
+    const d = document.createElement('div');
+    d.className = 'aff-card';
+    d.innerHTML = `<div class="aff-text">${txt}</div>
+    <div class="scale-row">
+      <span class="scale-lbl">Pas du tout</span>
+      <div class="scale-btns">
+        ${[1,2,3,4,5].map(n=>`<button class="scale-btn${v===n?' on':''}" onclick="rate(${cg},${i},${n})">${n}</button>`).join('')}
+      </div>
+      <span class="scale-lbl">Tout à fait</span>
+    </div>`;
+    w.appendChild(d);
+  });
+  window.scrollTo(0,0);
+}
+
+function rate(g,i,n) {
+  answers[g+'_'+i] = n;
+  const btns = document.querySelectorAll(`#aff-wrap .aff-card:nth-child(${i+1}) .scale-btn`);
+  btns.forEach((b,idx) => b.classList.toggle('on', idx+1===n));
+}
+
+function nextG() {
+  if(cg<15) { cg++; renderG(); } else { showResult(); }
+}
+function prevG() {
+  if(cg>0) { cg--; renderG(); }
+}
+
+function showResult() {
+  const scores = ARC.map((_,i) => {
+    let t=0;
+    for(let g=i*2;g<=i*2+1;g++) for(let q=0;q<4;q++) t+=answers[g+'_'+q]||0;
+    return { ...ARC[i], score:t, idx:i };
+  }).sort((a,b)=>b.score-a.score);
+
+  document.getElementById('r-e1').textContent = scores[0].emoji;
+  document.getElementById('r-n1').textContent = scores[0].court;
+  document.getElementById('r-d1').textContent = scores[0].desc;
+  document.getElementById('r-e2').textContent = scores[1].emoji;
+  document.getElementById('r-n2').textContent = scores[1].court;
+  document.getElementById('r-e3').textContent = scores[2].emoji;
+  document.getElementById('r-n3').textContent = scores[2].court;
+
+  setProgress(100, 'Test terminé');
+  go('result');
+
+  sendToNotion(scores);
+}
+
+async function sendToNotion(scores) {
+  const prenom = document.getElementById('f-prenom').value.trim();
+  const email  = document.getElementById('f-email').value.trim();
+  const ecole  = document.getElementById('f-ecole').value.trim();
+
+  const arcNames = ['Généreux·se','Audacieux·se','Visionnaire','Flamboyant·e','Tisseur·se','Bâtisseur·se','Épicurien·ne','Stratège'];
+
+  const props = {
+    'Prénom':           { title:     [{ text: { content: prenom } }] },
+    'Email':            { email:     email },
+    'École':            { rich_text: [{ text: { content: ecole } }] },
+    'Archétype majeur': { select:    { name: scores[0].court } },
+    'Secondaire 1':     { select:    { name: scores[1].court } },
+    'Secondaire 2':     { select:    { name: scores[2].court } },
+    'Date':             { date:      { start: new Date().toISOString().split('T')[0] } },
+  };
+
+  const sorted = [...scores].sort((a,b) => a.idx - b.idx);
+  sorted.forEach(s => {
+    props['Score ' + arcNames[s.idx]] = { number: s.score };
+  });
+
+  try {
+    // Le token N'EST PAS envoyé — il est lu côté serveur depuis les variables Cloudflare
+    const res = await fetch(WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ database: DATABASE_ID, props })  // ← plus de "token" ici
+    });
+
+    if (!res.ok) throw new Error('Worker ' + res.status);
+
+    const badge = document.querySelector('.confirm-badge span');
+    if (badge) badge.textContent = '✓ Tes réponses ont bien été enregistrées. L\'intervenant les recevra avant l\'atelier.';
+
+  } catch(err) {
+    console.warn('Notion send error:', err);
+  }
+}
+</script>
+</body>
+</html>
